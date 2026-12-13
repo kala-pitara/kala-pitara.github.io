@@ -113,11 +113,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 #designer .opt{border:2px solid var(--dl);background:var(--dc);border-radius:12px;padding:6px 10px;display:flex;align-items:center;gap:6px;font-size:.92rem}
 #designer .opt svg{width:22px;height:22px}
 #designer .opt[aria-pressed="true"]{border-color:var(--dt);background:#F4DFA6}
-#designer .sum{margin:0;padding-left:20px;font-size:.95rem}
-#designer .sum li{margin:2px 0}
 #designer .td-price{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dotted var(--dl);margin-top:10px;padding-top:8px;font-weight:700;font-size:1rem;color:var(--dt)}
 #designer .td-price span{font-family:"Bagel Fat One",system-ui,sans-serif;font-weight:400;font-size:1.5rem;color:var(--dr)}
-#designer .note{margin-top:4px;font-size:.82rem}
 
 .hero p.do{color:var(--ink);font-weight:400;font-size:1.35rem;margin-top:6px}
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
@@ -246,7 +243,6 @@ ul.bl{list-style:none;padding:0;margin:0 0 .6em;color:var(--muted);font-size:.98
 <div class="modal" id="dmodal" role="dialog" aria-modal="true" aria-label="Design your tote">
   <div class="mwrap">
     <button id="dclose" type="button" aria-label="Close">×</button>
-    <h2>Design your own tote</h2>
     <div id="designer"><div class="main">
   <div class="box stage">
     <p class="hint hand">Tap or click the bag to stamp</p>
@@ -266,9 +262,8 @@ ul.bl{list-style:none;padding:0;margin:0 0 .6em;color:var(--muted);font-size:.98
     <div class="group"><h2>Ink colour</h2><div class="opts" id="inkOpts"></div></div>
     <div class="group"><h2>Print style</h2><div class="opts" id="styleOpts"></div></div>
     <div class="group" style="margin-bottom:0">
-      <h2>Your design</h2>
-      <ul class="sum" id="sum"></ul>
-      <p class="note">The real kit has 3 carved wooden stamps, 6 acrylic colours, a beige tote, foam and an instruction manual (₹500). Send us your favourite shapes and colours and we’ll try to match them.</p><a class="btn main-btn" id="add" target="_blank" rel="noopener" href="#">Send this design on WhatsApp</a>
+      <p>If you had fun designing this digital tote bag, you'll have an even better time making your vision come alive in a physical setting.</p>
+      <a class="btn main-btn" id="add" target="_blank" rel="noopener" href="#">Order on WhatsApp</a>
     </div>
   </div>
 </div></div>
@@ -298,7 +293,7 @@ var P=[
 {id:"diya-candle",n:"Diya and Candle Kit",c:"kit",p:450,e:"🪔",b:"#FFC933",d:["For the joy of having hand-painted diyas and homemade candles in your Diwali celebration.","<b>Contains:</b> 6 small diyas, 6 Fevicryl acrylic colours, 2 paint brushes, 2 big diyas, wax and 2 wicks along with an instruction manual."]},
 {id:"halloween",n:"Halloween Kit",c:"kit",p:300,e:"🦸",b:"#B9A8F7",d:["Halloween calls for imagination and fun. With our DIY Halloween Box, enter the world of superheroes!","<b>Contains:</b> 1 superhero mask (to be coloured), a cape (to be threaded with the ribbon provided) and a sticker sheet (to stick on the cape).","Cape height: 2.5 ft (4-6 years) and 3.5 ft (7-10 years)"]},
 {id:"art-journal",n:"Art Journalling Kit",c:"kit",p:450,e:"📓",b:"#79D2B8",d:["A good way to introduce artsy items to your journalling routine and an even better way to develop a journalling habit.","<b>Contains:</b> 1 B6 90 gsm ruled journal, 10+ sticker types, 4 scrapbook papers and other craft elements.","<p class='note'>Note - Items may differ in design from the ones shown in the sample box but their general category and theme will be the same.</p>"]},
-{id:"tote-stamping",n:"Tote Bag Stamping Kit",c:"kit",p:500,e:"👜",b:"#F7A8B5",d:["For the love of tote bags that are uniquely yours.","<b>Contains:</b> 1 beige tote bag, 3 artisan-carved wooden stamps (1 big and 2 small), 6 acrylic colours and 1 piece of foam along with an instruction manual.","<p class='note'>Note - The stamps may differ in design from the ones shown in the sample box. If you have any specific choice, please include the same while msging your order.</p>","<p class='ps'>P.S. <a href='#' data-open>Click here</a> for something fun. (Digital tote design)</p>"]},
+{id:"tote-stamping",n:"Tote Bag Stamping Kit",c:"kit",p:500,e:"👜",b:"#F7A8B5",d:["For the love of tote bags that are uniquely yours.","<b>Contains:</b> 1 beige tote bag, 3 artisan-carved wooden stamps (1 big and 2 small), 6 acrylic colours and 1 piece of foam along with an instruction manual.","<p class='note'>Note - The stamps may differ in design from the ones shown in the sample box. If you have any specific choice, please include the same while msging your order.</p>","<p class='ps'>P.S. <a href='#' data-open>Click here</a> for something fun.</p>"]},
 {id:"kaleidoscope",n:"Kaleidoscope Making Kit",c:"kit",p:300,e:"🔭",b:"#79D2B8",d:["A kaleidoscope is a childhood favourite. Let your child experience the wonder of the endless colourful patterns that it creates.","<b>Contains:</b> 3 mirrors, cardboard and plastic cutouts, colourful glass pieces, tape, Fevicol, Fevibond and 1 wood-pattern wrapping paper along with an instruction manual."]},
 {id:"ramayana-book",n:"Ramayana Story and Activity Book",c:"book",p:300,e:"📖",b:"#FFC933",d:["A fun way to help little ones learn about this great epic.","The narrative text is followed by an activity page, both of them designed to keep children engaged and curious to know more."]}
 ];
@@ -589,13 +584,12 @@ function paint(){
   });
   $("tote").innerHTML=bag(stamps,sel.bag,"m");
   var nm=function(a,l){return a.map(function(i){return l[i][0].toLowerCase()}).join(", ")};
-  var bg=BAGS[sel.bag][0].toLowerCase(),li="<li>Bag: "+bg+"</li>",msg="Hi! I made a tote design on your site. Bag: "+bg+".";
+  var bg=BAGS[sel.bag][0].toLowerCase(),msg="Hi! I made a tote design on your site. Bag: "+bg+".";
   if(stamps.length){
     var t=stamps.length+" stamp"+(stamps.length>1?"s":"")+": "+nm(uniq("s"),SHAPES);
-    li+="<li>"+t+"</li><li>Ink: "+nm(uniq("k"),INKS)+"</li><li>Print style: "+nm(uniq("t"),STYLES)+"</li>";
     msg+=" "+t+". Ink: "+nm(uniq("k"),INKS)+". I’ll send you the PNG.";
-  } else {li+="<li>Tap the bag to start your design.</li>";msg+=" I’d like to know more about the Tote Bag Stamping Kit."}
-  $("sum").innerHTML=li;$("add").href=wa(msg);
+  } else {msg+=" I’d like to know more about the Tote Bag Stamping Kit."}
+  $("add").href=wa(msg);
 }
 $("tote").addEventListener("pointerdown",function(e){
   var svg=$("tote").firstChild,r=svg.getBoundingClientRect();
