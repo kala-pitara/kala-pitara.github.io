@@ -1,9 +1,3 @@
 theme: jekyll-theme-minimal
 title: Octocat's homepage
 description: Bookmark this to keep an eye on my project updates!
-
-Photos: Every product shows an emoji block until you add real photos. When you host the site, create an images folder next to index.html and name the files like this:
-Main photo: tote-stamping-1.jpg
-Reference photos: tote-stamping-ref-1.jpg, -ref-2.jpg, -ref-3.jpg
-The other names start with sticker-calendar, baby-calendar, diya-candle, halloween, art-journal, kaleidoscope and ramayana-book.
-The photos won't appear in the preview link, only once the site is hosted with that folder.
