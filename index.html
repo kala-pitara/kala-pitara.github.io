@@ -146,6 +146,9 @@ ul.bl{list-style:none;padding:0;margin:0 0 .6em;color:var(--muted);font-size:.98
 #pdetails .rg{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
 #pdetails .rg .ph{aspect-ratio:1}
 #pdetails .rg video{display:block;width:100%;height:100%;object-fit:contain;background:var(--card)}
+#pdetails .video-toggle{position:absolute;top:8px;left:8px;z-index:2;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:7px 10px;background:rgba(30,42,120,.92);color:#fff;font:700 .8rem "DM Sans",system-ui,sans-serif;cursor:pointer}
+#pdetails .video-toggle:hover{background:var(--pink)}
+#pdetails .video-status{position:absolute;right:8px;bottom:8px;left:8px;z-index:2;padding:4px 7px;border-radius:6px;background:rgba(30,42,120,.92);color:#fff;font-size:.75rem}
 </style>
 </head>
 <body>
@@ -281,6 +284,10 @@ var productMedia={
     {type:"image",src:"images/art-journal-ref-1.jpg"},
     {type:"image",src:"images/art-journal-ref-2.jpg"}
   ],
+  "tote-stamping":[
+    {type:"image",src:"images/tote-stamping-ref-1.jpg"},
+    {type:"image",src:"images/tote-stamping-ref-2.jpg"}
+  ],
   "kaleidoscope":[
     {type:"image",src:"images/kaleidoscope-ref-1.jpg"},
     {type:"video",src:"images/Kala Pitara/Kaleidoscope Kit/20261024_121429-web.mp4"}
@@ -308,7 +315,9 @@ function productMediaMarkup(media,k){
   return media.map(function(item,i){
     var src=encodeURI(item.src),alt=item.alt||k.n+" "+(item.type==="video"?"video":"reference photo "+(i+1));
     if(item.type==="video"){
-      return "<div class='ph media-video' style='background:"+k.b+"'><video controls playsinline preload='metadata' aria-label='"+alt+"'><source src='"+src+"' type='video/mp4'>Your browser does not support video playback.</video></div>";
+      return "<div class='ph media-video' style='background:"+k.b+"'><video controls playsinline preload='metadata' aria-label='"+alt+"'><source src='"+src+"' type='video/mp4'>Your browser does not support video playback.</video>"+
+        "<button class='video-toggle' type='button' aria-label='Play "+alt+"' aria-pressed='false'><span class='video-toggle-icon' aria-hidden='true'>▶</span><span class='video-toggle-text'>Play video</span></button>"+
+        "<span class='video-status' role='status' aria-live='polite'></span></div>";
     }
     return ph(src,alt,k.e,k.b,"");
   }).join("");
@@ -320,7 +329,33 @@ function openProduct(k,t){
   var refs=productMediaMarkup(media,k);
   document.getElementById("pdetails").innerHTML="<h2>"+k.n+"</h2><div class='desc'>"+productDescription(k)+"</div>"+
     "<div class='refs'><span class='rl'>More photos and videos</span><div class='rg'>"+refs+"</div></div>";
-  document.getElementById("pdetails").querySelectorAll("img").forEach(function(im){im.addEventListener("error",function(){im.remove()});if(im.complete&&!im.naturalWidth)im.remove()});
+  var details=document.getElementById("pdetails");
+  details.querySelectorAll("img").forEach(function(im){im.addEventListener("error",function(){im.remove()});if(im.complete&&!im.naturalWidth)im.remove()});
+  details.querySelectorAll(".video-toggle").forEach(function(button){
+    var video=button.parentElement.querySelector("video");
+    var icon=button.querySelector(".video-toggle-icon"),text=button.querySelector(".video-toggle-text");
+    var status=button.parentElement.querySelector(".video-status"),label=video.getAttribute("aria-label");
+    function syncToggle(){
+      var playing=!video.paused&&!video.ended;
+      button.setAttribute("aria-pressed",playing);
+      button.setAttribute("aria-label",(playing?"Pause ":"Play ")+label);
+      icon.textContent=playing?"⏸":"▶";
+      text.textContent=playing?"Pause video":"Play video";
+    }
+    button.addEventListener("click",function(){
+      status.textContent="";
+      if(video.paused||video.ended){
+        var playback=video.play();
+        if(playback&&typeof playback.catch==="function")playback.catch(function(){
+          syncToggle();status.textContent="Playback could not start. Try the video controls.";
+        });
+      }else video.pause();
+    });
+    video.addEventListener("play",syncToggle);
+    video.addEventListener("pause",syncToggle);
+    video.addEventListener("ended",syncToggle);
+    video.addEventListener("error",function(){status.textContent="This video could not be loaded in your browser."});
+  });
   pmodal.classList.add("on");document.body.style.overflow="hidden";document.getElementById("pclose").focus();
 }
 function closeProduct(){
