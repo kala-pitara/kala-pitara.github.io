@@ -259,53 +259,53 @@ var P=[
 ];
 var productMedia={
   "sticker-calendar":[
-    {type:"image",src:"images/sticker-calendar-ref-1.jpg"},
-    {type:"image",src:"images/sticker-calendar-ref-2.jpg"},
-    {type:"image",src:"images/sticker-calendar-ref-3.jpg"},
-    {type:"image",src:"images/Kala Pitara/2027 Calendar/20261207_161723.jpg"},
+    {type:"image",src:"images/optimized/sticker-calendar-ref-1.webp"},
+    {type:"image",src:"images/optimized/sticker-calendar-ref-2.webp"},
+    {type:"image",src:"images/optimized/sticker-calendar-ref-3.webp"},
+    {type:"image",src:"images/optimized/Kala Pitara/2027 Calendar/20261207_161723.webp"},
     {type:"video",src:"images/Kala Pitara/2027 Calendar/VN20261204_212153-web.mp4"}
   ],
   "baby-calendar":[
-    {type:"image",src:"images/baby-calendar-ref-1.jpg"},
-    {type:"image",src:"images/baby-calendar-ref-2.jpg"},
-    {type:"image",src:"images/baby-calendar-ref-3.jpg"},
-    {type:"image",src:"images/Kala Pitara/Baby Calendar/20260109_001637.jpg"},
-    {type:"image",src:"images/Kala Pitara/Baby Calendar/20260109_001650.jpg"},
-    {type:"image",src:"images/Kala Pitara/Baby Calendar/20260109_001702.jpg"},
-    {type:"image",src:"images/Kala Pitara/Baby Calendar/20260109_001713.jpg"},
-    {type:"image",src:"images/Kala Pitara/Baby Calendar/20260109_001727.jpg"},
-    {type:"image",src:"images/Kala Pitara/Baby Calendar/20260109_001739.jpg"},
-    {type:"image",src:"images/Kala Pitara/Baby Calendar/20260109_001753.jpg"},
-    {type:"image",src:"images/Kala Pitara/Baby Calendar/20260109_001813.jpg"},
-    {type:"image",src:"images/Kala Pitara/Baby Calendar/20260109_001825.jpg"}
+    {type:"image",src:"images/optimized/baby-calendar-ref-1.webp"},
+    {type:"image",src:"images/optimized/baby-calendar-ref-2.webp"},
+    {type:"image",src:"images/optimized/baby-calendar-ref-3.webp"},
+    {type:"image",src:"images/optimized/Kala Pitara/Baby Calendar/20260109_001637.webp"},
+    {type:"image",src:"images/optimized/Kala Pitara/Baby Calendar/20260109_001650.webp"},
+    {type:"image",src:"images/optimized/Kala Pitara/Baby Calendar/20260109_001702.webp"},
+    {type:"image",src:"images/optimized/Kala Pitara/Baby Calendar/20260109_001713.webp"},
+    {type:"image",src:"images/optimized/Kala Pitara/Baby Calendar/20260109_001727.webp"},
+    {type:"image",src:"images/optimized/Kala Pitara/Baby Calendar/20260109_001739.webp"},
+    {type:"image",src:"images/optimized/Kala Pitara/Baby Calendar/20260109_001753.webp"},
+    {type:"image",src:"images/optimized/Kala Pitara/Baby Calendar/20260109_001813.webp"},
+    {type:"image",src:"images/optimized/Kala Pitara/Baby Calendar/20260109_001825.webp"}
   ],
   "halloween":[
-    {type:"image",src:"images/halloween-ref-1.jpg"}
+    {type:"image",src:"images/optimized/halloween-ref-1.webp"}
   ],
   "art-journal":[
-    {type:"image",src:"images/art-journal-ref-1.jpg"},
-    {type:"image",src:"images/art-journal-ref-2.jpg"}
+    {type:"image",src:"images/optimized/art-journal-ref-1.webp"},
+    {type:"image",src:"images/optimized/art-journal-ref-2.webp"}
   ],
   "tote-stamping":[
-    {type:"image",src:"images/tote-stamping-ref-1.jpg"},
-    {type:"image",src:"images/tote-stamping-ref-2.jpg"}
+    {type:"image",src:"images/optimized/tote-stamping-ref-1.webp"},
+    {type:"image",src:"images/optimized/tote-stamping-ref-2.webp"}
   ],
   "kaleidoscope":[
-    {type:"image",src:"images/kaleidoscope-ref-1.jpg"},
+    {type:"image",src:"images/optimized/kaleidoscope-ref-1.webp"},
     {type:"video",src:"images/Kala Pitara/Kaleidoscope Kit/20261024_121429-web.mp4"}
   ],
   "ramayana-book":[
-    {type:"image",src:"images/ramayana-book-ref-1.jpg"},
-    {type:"image",src:"images/ramayana-book-ref-2.jpg"},
+    {type:"image",src:"images/optimized/ramayana-book-ref-1.webp"},
+    {type:"image",src:"images/optimized/ramayana-book-ref-2.webp"},
     {type:"video",src:"images/Kala Pitara/Ramayan book/20261021_225011-web.mp4"}
   ]
 };
 var grid=document.getElementById("grid");
-function ph(src,alt,e,b,cls){return "<div class='ph "+cls+"' style='background:"+b+"'><span aria-hidden='true'>"+e+"</span><img src='"+src+"' alt='"+alt+"' loading='lazy'></div>"}
+function ph(src,alt,e,b,cls){return "<div class='ph "+cls+"' style='background:"+b+"'><span aria-hidden='true'>"+e+"</span><img src='"+src+"' alt='"+alt+"' loading='lazy' decoding='async'></div>"}
 P.forEach(function(k){
   var a=document.createElement("article");a.className="kit";a.dataset.c=k.c;
   a.innerHTML="<button class='kit-open' type='button' data-product='"+k.id+"' aria-label='View details for "+k.n+"'>"+
-   ph("images/"+k.id+"-1.jpg",k.n,k.e,k.b,"main")+"</button>"+
+   ph("images/optimized/"+k.id+"-1.webp",k.n,k.e,k.b,"main")+"</button>"+
    "<div class='head'><div><h3><button class='kit-open' type='button' data-product='"+k.id+"'>"+k.n+"</button></h3><span class='price'>₹"+k.p+"</span></div><a class='btn' target='_blank' rel='noopener' href='"+wa("Hi! I’d like to order: "+k.n)+"'>Order on WhatsApp</a></div>";
   grid.appendChild(a);
 });
@@ -327,7 +327,7 @@ function productMediaMarkup(media,k){
 var pmodal=document.getElementById("pmodal"),plast=null;
 function openProduct(k,t){
   plast=t;
-  var media=productMedia[k.id]||[1,2,3].map(function(j){return{type:"image",src:"images/"+k.id+"-ref-"+j+".jpg"}});
+  var media=productMedia[k.id]||[1,2,3].map(function(j){return{type:"image",src:"images/optimized/"+k.id+"-ref-"+j+".webp"}});
   var refs=productMediaMarkup(media,k);
   var galleryClass=k.id==="sticker-calendar"?" sticker-calendar-gallery":"";
   document.getElementById("pdetails").innerHTML="<h2>"+k.n+"</h2><div class='desc'>"+productDescription(k)+"</div>"+
