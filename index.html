@@ -144,6 +144,8 @@ ul.bl{list-style:none;padding:0;margin:0 0 .6em;color:var(--muted);font-size:.98
 #pdetails .desc{margin-top:16px}
 #pdetails .refs{margin-top:20px}
 #pdetails .rg{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+#pdetails .sticker-calendar-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:520px){#pdetails .sticker-calendar-gallery{grid-template-columns:1fr}}
 #pdetails .rg .ph{aspect-ratio:1}
 #pdetails .rg video{display:block;width:100%;height:100%;object-fit:contain;background:var(--card)}
 #pdetails .video-toggle{position:absolute;top:8px;left:8px;z-index:2;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:7px 10px;background:rgba(30,42,120,.92);color:#fff;font:700 .8rem "DM Sans",system-ui,sans-serif;cursor:pointer}
@@ -327,8 +329,9 @@ function openProduct(k,t){
   plast=t;
   var media=productMedia[k.id]||[1,2,3].map(function(j){return{type:"image",src:"images/"+k.id+"-ref-"+j+".jpg"}});
   var refs=productMediaMarkup(media,k);
+  var galleryClass=k.id==="sticker-calendar"?" sticker-calendar-gallery":"";
   document.getElementById("pdetails").innerHTML="<h2>"+k.n+"</h2><div class='desc'>"+productDescription(k)+"</div>"+
-    "<div class='refs'><span class='rl'>More photos and videos</span><div class='rg'>"+refs+"</div></div>";
+    "<div class='refs'><span class='rl'>More photos and videos</span><div class='rg"+galleryClass+"'>"+refs+"</div></div>";
   var details=document.getElementById("pdetails");
   details.querySelectorAll("img").forEach(function(im){im.addEventListener("error",function(){im.remove()});if(im.complete&&!im.naturalWidth)im.remove()});
   details.querySelectorAll(".video-toggle").forEach(function(button){
