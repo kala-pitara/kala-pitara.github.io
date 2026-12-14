@@ -244,7 +244,7 @@ video.no-audio::-webkit-media-controls-volume-slider{display:none!important}
   </div>
 </div></section>
 </main>
-<footer><div class="wrap"><span class="copyright"><img class="footer-logo" src="images/kala-pitara-logo.png" alt=""><span>© 2026 <span lang="hi">कला</span> Pitara</span></span></div></footer>
+<footer><div class="wrap"><span class="copyright"><img class="footer-logo" id="footerLogo" alt=""><span>© 2026 <span lang="hi">कला</span> Pitara</span></span></div></footer>
 
 <div class="modal" id="dmodal" role="dialog" aria-modal="true" aria-label="Design your tote">
   <div class="mwrap">
@@ -290,8 +290,10 @@ video.no-audio::-webkit-media-controls-volume-slider{display:none!important}
   <button class="lightbox-nav" id="lnext" type="button" aria-label="Next photo or video">›</button>
 </div>
 
+<script src="images/image-manifest.js"></script>
 <script>
 var PHONE="+918368768015"; // replace with your WhatsApp number, country code first
+document.getElementById("footerLogo").src=IMAGE_CONFIG.site.logo;
 function wa(t){return "https://wa.me/"+PHONE+"?text="+encodeURIComponent(t)}
 var P=[
 {id:"sticker-calendar",n:"2027 Sticker Calendar",c:"cal",p:450,e:"📅",b:"#FFC933",d:["For people who enjoy nature, stickers and the ritual of crossing off days from the calendar as they end.","<b>Contains:</b> 1 wall calendar and coloured stickers for each month."]},
@@ -303,62 +305,7 @@ var P=[
 {id:"kaleidoscope",n:"Kaleidoscope Making Kit",c:"kit",p:300,e:"🔭",b:"#79D2B8",d:["A kaleidoscope is a childhood favourite. Let your child experience the wonder of the endless colourful patterns that it creates.","<b>Contains:</b> 3 mirrors, cardboard and plastic cutouts, colourful glass pieces, tape, Fevicol, Fevibond and 1 wood-pattern wrapping paper along with an instruction manual."]},
 {id:"ramayana-book",n:"Ramayana Story and Activity Book",c:"book",p:300,e:"📖",b:"#FFC933",d:["A fun way to help little ones learn about this great epic.","The narrative text is followed by an activity page, both of them designed to keep children engaged and curious to know more."]}
 ];
-var productMedia={
-  "sticker-calendar":[
-    {type:"image",src:"images/optimized/sticker-calendar-ref-1.webp"},
-    {type:"image",src:"images/optimized/sticker-calendar-ref-2.webp"},
-    {type:"image",src:"images/optimized/sticker-calendar-ref-3.webp"},
-    {type:"image",src:"images/optimized/Kala Pitara/2027 Calendar/20261207_161723.webp"},
-    {type:"video",src:"images/Kala Pitara/2027 Calendar/VN20261204_212153-web.mp4"}
-  ],
-  "baby-calendar":[
-    {type:"image",src:"images/optimized/baby-calendar-ref-1.webp"},
-    {type:"image",src:"images/optimized/baby-calendar-ref-2.webp"},
-    {type:"image",src:"images/optimized/baby-calendar-ref-3.webp"},
-    {type:"image",src:"images/optimized/Kala Pitara/Baby Calendar/20260109_001637.webp"},
-    {type:"image",src:"images/optimized/Kala Pitara/Baby Calendar/20260109_001650.webp"},
-    {type:"image",src:"images/optimized/Kala Pitara/Baby Calendar/20260109_001702.webp"},
-    {type:"image",src:"images/optimized/Kala Pitara/Baby Calendar/20260109_001713.webp"},
-    {type:"image",src:"images/optimized/Kala Pitara/Baby Calendar/20260109_001727.webp"},
-    {type:"image",src:"images/optimized/Kala Pitara/Baby Calendar/20260109_001739.webp"},
-    {type:"image",src:"images/optimized/Kala Pitara/Baby Calendar/20260109_001753.webp"},
-    {type:"image",src:"images/optimized/Kala Pitara/Baby Calendar/20260109_001813.webp"},
-    {type:"image",src:"images/optimized/Kala Pitara/Baby Calendar/20260109_001825.webp"}
-  ],
-  "diya-candle":[
-    {type:"image",src:"images/optimized/diya-candle-ref-1.webp"},
-    {type:"image",src:"images/optimized/diya-candle-ref-2.webp"},
-    {type:"image",src:"images/optimized/diya-candle-1.webp"}
-  ],
-  "halloween":[
-    {type:"image",src:"images/optimized/halloween-ref-1.webp"}
-  ],
-  "art-journal":[
-    {type:"image",src:"images/optimized/art-journal-ref-1.webp"},
-    {type:"image",src:"images/optimized/art-journal-ref-2.webp"}
-  ],
-  "tote-stamping":[
-    {type:"image",src:"images/optimized/tote-stamping-ref-1.webp"},
-    {type:"image",src:"images/optimized/tote-stamping-ref-2.webp"},
-    {type:"image",src:"images/optimized/tote-stamping-1.webp"}
-  ],
-  "kaleidoscope":[
-    {type:"image",src:"images/optimized/kaleidoscope-ref-1.webp"},
-    {type:"video",src:"images/Kala Pitara/Kaleidoscope Kit/20261024_121429-web.mp4",muted:true}
-  ],
-  "ramayana-book":[
-    {type:"image",src:"images/optimized/ramayana-book-ref-1.webp"},
-    {type:"image",src:"images/optimized/ramayana-book-ref-2.webp"},
-    {type:"video",src:"images/Kala Pitara/Ramayan book/20261021_225011-web.mp4"},
-    {type:"image",src:"images/optimized/ramayana-book-1.webp"}
-  ]
-};
-var mainImageOverrides={
-  "diya-candle":"images/optimized/diya-candle-ref-3.webp",
-  "tote-stamping":"images/optimized/tote-stamping-ref-1.webp",
-  "ramayana-book":"images/optimized/ramayana-book-ref-2.webp"
-};
-function mainImageFor(k){return mainImageOverrides[k.id]||"images/optimized/"+k.id+"-1.webp"}
+function mainImageFor(k){return IMAGE_CONFIG.products[k.id].main}
 var grid=document.getElementById("grid");
 var searchInput=document.getElementById("productSearch"),searchEmpty=document.getElementById("searchEmpty"),activeCategory="all";
 function ph(src,alt,e,b,cls){return "<div class='ph "+cls+"' style='background:"+b+"'><span aria-hidden='true'>"+e+"</span><img src='"+src+"' alt='"+alt+"' loading='lazy' decoding='async'></div>"}
@@ -429,9 +376,7 @@ function closeMedia(){
 function openProduct(k,t){
   plast=t;
   var mainImage=mainImageFor(k);
-  var media=productMedia[k.id]||[1,2,3].map(function(j){
-    return{type:"image",src:"images/optimized/"+k.id+"-ref-"+j+".webp"};
-  });
+  var media=IMAGE_CONFIG.products[k.id].gallery;
   media=media.filter(function(item){return item.src!==mainImage});
   var refs=productMediaMarkup(media,k);
   var galleryClass=k.id==="sticker-calendar"?" sticker-calendar-gallery":"";
