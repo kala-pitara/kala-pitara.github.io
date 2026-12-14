@@ -510,7 +510,7 @@ searchInput.addEventListener("input",function(){
   var hasQuery=searchInput.value.trim().length>0;
   applyProductFilters();
   window.clearTimeout(searchScrollTimer);
-  if(hasQuery){
+  if(hasQuery&&navigator.maxTouchPoints===0&&!window.matchMedia("(pointer: coarse)").matches){
     var products=document.getElementById("products");
     products.scrollIntoView({behavior:"instant",block:"start"});
     searchScrollTimer=window.setTimeout(function(){
