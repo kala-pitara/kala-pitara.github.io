@@ -178,7 +178,7 @@ ul.bl{list-style:none;padding:0;margin:0 0 .6em;color:var(--muted);font-size:.98
 video::-webkit-media-controls-timeline{display:none!important}
 video.no-audio::-webkit-media-controls-mute-button,
 video.no-audio::-webkit-media-controls-volume-slider{display:none!important}
-#pdetails .video-toggle{position:absolute;top:8px;left:8px;z-index:2;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:7px 10px;background:rgba(30,42,120,.92);color:#fff;font:700 .8rem "DM Sans",system-ui,sans-serif;cursor:pointer}
+#pdetails .video-toggle{position:absolute;top:8px;left:8px;z-index:2;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:rgba(30,42,120,.92);color:#fff;font:700 .85rem/1 "DM Sans",system-ui,sans-serif;cursor:pointer}
 #pdetails .video-toggle:hover{background:var(--pink)}
 #pdetails .video-status{position:absolute;right:8px;bottom:8px;left:8px;z-index:2;padding:4px 7px;border-radius:6px;background:rgba(30,42,120,.92);color:#fff;font-size:.75rem}
 </style>
@@ -379,7 +379,7 @@ function productMediaMarkup(media,k){
     var src=encodeURI(item.src),alt=item.alt||k.n+" "+(item.type==="video"?"video":"reference photo "+(i+1));
     if(item.type==="video"){
       return "<div class='ph media-video' style='background:"+k.b+"'><video class='"+(item.muted?"no-audio":"")+"' controls playsinline preload='metadata'"+(item.muted?" muted":"")+" aria-label='"+alt+"'><source src='"+src+"' type='video/mp4'>Your browser does not support video playback.</video>"+
-        "<button class='video-toggle' type='button' aria-label='Play "+alt+"' aria-pressed='false'><span class='video-toggle-icon' aria-hidden='true'>▶</span><span class='video-toggle-text'>Play video</span></button>"+
+        "<button class='video-toggle' type='button' aria-label='Play "+alt+"' aria-pressed='false'><span class='video-toggle-icon' aria-hidden='true'>▶</span></button>"+
         "<span class='video-status' role='status' aria-live='polite'></span></div>";
     }
     return ph(src,alt,k.e,k.b,"");
@@ -450,14 +450,13 @@ function openProduct(k,t){
   });
   details.querySelectorAll(".video-toggle").forEach(function(button){
     var video=button.parentElement.querySelector("video");
-    var icon=button.querySelector(".video-toggle-icon"),text=button.querySelector(".video-toggle-text");
+    var icon=button.querySelector(".video-toggle-icon");
     var status=button.parentElement.querySelector(".video-status"),label=video.getAttribute("aria-label");
     function syncToggle(){
       var playing=!video.paused&&!video.ended;
       button.setAttribute("aria-pressed",playing);
       button.setAttribute("aria-label",(playing?"Pause ":"Play ")+label);
       icon.textContent=playing?"⏸":"▶";
-      text.textContent=playing?"Pause video":"Play video";
     }
     button.addEventListener("click",function(){
       status.textContent="";
