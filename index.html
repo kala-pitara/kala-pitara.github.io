@@ -175,6 +175,9 @@ ul.bl{list-style:none;padding:0;margin:0 0 .6em;color:var(--muted);font-size:.98
 @media(max-width:520px){#pdetails .sticker-calendar-gallery{grid-template-columns:1fr}}
 #pdetails .rg .ph{aspect-ratio:1}
 #pdetails .rg video{display:block;width:100%;height:100%;object-fit:contain;background:var(--card);cursor:zoom-in}
+video::-webkit-media-controls-timeline{display:none!important}
+video.no-audio::-webkit-media-controls-mute-button,
+video.no-audio::-webkit-media-controls-volume-slider{display:none!important}
 #pdetails .video-toggle{position:absolute;top:8px;left:8px;z-index:2;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:7px 10px;background:rgba(30,42,120,.92);color:#fff;font:700 .8rem "DM Sans",system-ui,sans-serif;cursor:pointer}
 #pdetails .video-toggle:hover{background:var(--pink)}
 #pdetails .video-status{position:absolute;right:8px;bottom:8px;left:8px;z-index:2;padding:4px 7px;border-radius:6px;background:rgba(30,42,120,.92);color:#fff;font-size:.75rem}
@@ -375,7 +378,7 @@ function productMediaMarkup(media,k){
   return media.map(function(item,i){
     var src=encodeURI(item.src),alt=item.alt||k.n+" "+(item.type==="video"?"video":"reference photo "+(i+1));
     if(item.type==="video"){
-      return "<div class='ph media-video' style='background:"+k.b+"'><video controls playsinline preload='metadata'"+(item.muted?" muted":"")+" aria-label='"+alt+"'><source src='"+src+"' type='video/mp4'>Your browser does not support video playback.</video>"+
+      return "<div class='ph media-video' style='background:"+k.b+"'><video class='"+(item.muted?"no-audio":"")+"' controls playsinline preload='metadata'"+(item.muted?" muted":"")+" aria-label='"+alt+"'><source src='"+src+"' type='video/mp4'>Your browser does not support video playback.</video>"+
         "<button class='video-toggle' type='button' aria-label='Play "+alt+"' aria-pressed='false'><span class='video-toggle-icon' aria-hidden='true'>▶</span><span class='video-toggle-text'>Play video</span></button>"+
         "<span class='video-status' role='status' aria-live='polite'></span></div>";
     }
@@ -391,6 +394,7 @@ function renderLightboxMedia(){
     expanded.src=media.currentSrc||media.querySelector("source").src;
     expanded.controls=true;expanded.playsInline=true;expanded.preload="metadata";
     expanded.muted=media.muted;
+    if(media.muted)expanded.classList.add("no-audio");
     expanded.setAttribute("aria-label",media.getAttribute("aria-label")||"Expanded product video");
   }else{
     expanded=document.createElement("img");
