@@ -151,16 +151,16 @@
       "main": "ramayana-book-ref-2.jpg",
       "gallery": [
         {
-          "type": "image",
-          "src": "ramayana-book-ref-1.jpg"
-        },
-        {
           "type": "video",
           "src": "Kala Pitara/Ramayan book/20261021_225011-web.mp4"
         },
         {
           "type": "image",
           "src": "ramayana-book-1.jpg"
+        },
+        {
+          "type": "image",
+          "src": "ramayana-book-ref-1.jpg"
         }
       ]
     }
