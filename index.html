@@ -322,6 +322,11 @@ var productMedia={
     {type:"image",src:"images/optimized/Kala Pitara/Baby Calendar/20260109_001813.webp"},
     {type:"image",src:"images/optimized/Kala Pitara/Baby Calendar/20260109_001825.webp"}
   ],
+  "diya-candle":[
+    {type:"image",src:"images/optimized/diya-candle-ref-1.webp"},
+    {type:"image",src:"images/optimized/diya-candle-ref-2.webp"},
+    {type:"image",src:"images/optimized/diya-candle-1.webp"}
+  ],
   "halloween":[
     {type:"image",src:"images/optimized/halloween-ref-1.webp"}
   ],
@@ -331,16 +336,18 @@ var productMedia={
   ],
   "tote-stamping":[
     {type:"image",src:"images/optimized/tote-stamping-ref-1.webp"},
-    {type:"image",src:"images/optimized/tote-stamping-ref-2.webp"}
+    {type:"image",src:"images/optimized/tote-stamping-ref-2.webp"},
+    {type:"image",src:"images/optimized/tote-stamping-1.webp"}
   ],
   "kaleidoscope":[
     {type:"image",src:"images/optimized/kaleidoscope-ref-1.webp"},
-    {type:"video",src:"images/Kala Pitara/Kaleidoscope Kit/20261024_121429-web.mp4"}
+    {type:"video",src:"images/Kala Pitara/Kaleidoscope Kit/20261024_121429-web.mp4",muted:true}
   ],
   "ramayana-book":[
     {type:"image",src:"images/optimized/ramayana-book-ref-1.webp"},
     {type:"image",src:"images/optimized/ramayana-book-ref-2.webp"},
-    {type:"video",src:"images/Kala Pitara/Ramayan book/20261021_225011-web.mp4"}
+    {type:"video",src:"images/Kala Pitara/Ramayan book/20261021_225011-web.mp4"},
+    {type:"image",src:"images/optimized/ramayana-book-1.webp"}
   ]
 };
 var mainImageOverrides={
@@ -348,6 +355,7 @@ var mainImageOverrides={
   "tote-stamping":"images/optimized/tote-stamping-ref-1.webp",
   "ramayana-book":"images/optimized/ramayana-book-ref-2.webp"
 };
+function mainImageFor(k){return mainImageOverrides[k.id]||"images/optimized/"+k.id+"-1.webp"}
 var grid=document.getElementById("grid");
 var searchInput=document.getElementById("productSearch"),searchEmpty=document.getElementById("searchEmpty"),activeCategory="all";
 function ph(src,alt,e,b,cls){return "<div class='ph "+cls+"' style='background:"+b+"'><span aria-hidden='true'>"+e+"</span><img src='"+src+"' alt='"+alt+"' loading='lazy' decoding='async'></div>"}
@@ -355,7 +363,7 @@ P.forEach(function(k){
   var a=document.createElement("article");a.className="kit";a.dataset.c=k.c;
   a.dataset.search=(k.n+" "+k.d.join(" ").replace(/<[^>]*>/g," ")).toLowerCase();
   a.innerHTML="<button class='kit-open' type='button' data-product='"+k.id+"' aria-label='View details for "+k.n+"'>"+
-   ph(mainImageOverrides[k.id]||"images/optimized/"+k.id+"-1.webp",k.n,k.e,k.b,"main")+"</button>"+
+   ph(mainImageFor(k),k.n,k.e,k.b,"main")+"</button>"+
    "<div class='head'><div><h3><button class='kit-open' type='button' data-product='"+k.id+"'>"+k.n+"</button></h3><span class='price'>₹"+k.p+"</span></div><a class='btn order-btn' target='_blank' rel='noopener' href='"+wa("Hi! I’d like to order: "+k.n)+"'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M20.5 11.6a8.6 8.6 0 0 1-12.7 7.5L3 20.5l1.5-4.6a8.6 8.6 0 1 1 16-4.3Z'/><path d='M8.2 7.7c.2-.5.4-.7.8-.7h.5c.2 0 .4.1.5.4l.8 1.8c.1.3.1.5-.1.7l-.6.7c-.2.2-.2.4-.1.6.7 1.2 1.7 2.2 2.9 2.8.2.1.4.1.6-.1l.8-.9c.2-.2.4-.3.7-.2l1.7.8c.3.1.4.3.4.5 0 .7-.4 1.4-.9 1.8-.6.5-1.3.7-2.1.5-1.4-.3-3.1-1.4-4.5-2.8-1.3-1.3-2.5-3.1-2.7-4.4-.2-.7.1-1.5.7-2.1Z'/></svg>Order</a></div>";
   grid.appendChild(a);
 });
@@ -367,7 +375,7 @@ function productMediaMarkup(media,k){
   return media.map(function(item,i){
     var src=encodeURI(item.src),alt=item.alt||k.n+" "+(item.type==="video"?"video":"reference photo "+(i+1));
     if(item.type==="video"){
-      return "<div class='ph media-video' style='background:"+k.b+"'><video controls playsinline preload='metadata' aria-label='"+alt+"'><source src='"+src+"' type='video/mp4'>Your browser does not support video playback.</video>"+
+      return "<div class='ph media-video' style='background:"+k.b+"'><video controls playsinline preload='metadata'"+(item.muted?" muted":"")+" aria-label='"+alt+"'><source src='"+src+"' type='video/mp4'>Your browser does not support video playback.</video>"+
         "<button class='video-toggle' type='button' aria-label='Play "+alt+"' aria-pressed='false'><span class='video-toggle-icon' aria-hidden='true'>▶</span><span class='video-toggle-text'>Play video</span></button>"+
         "<span class='video-status' role='status' aria-live='polite'></span></div>";
     }
@@ -382,6 +390,7 @@ function renderLightboxMedia(){
     expanded=document.createElement("video");
     expanded.src=media.currentSrc||media.querySelector("source").src;
     expanded.controls=true;expanded.playsInline=true;expanded.preload="metadata";
+    expanded.muted=media.muted;
     expanded.setAttribute("aria-label",media.getAttribute("aria-label")||"Expanded product video");
   }else{
     expanded=document.createElement("img");
@@ -415,7 +424,11 @@ function closeMedia(){
 }
 function openProduct(k,t){
   plast=t;
-  var media=productMedia[k.id]||[1,2,3].map(function(j){return{type:"image",src:"images/optimized/"+k.id+"-ref-"+j+".webp"}});
+  var mainImage=mainImageFor(k);
+  var media=productMedia[k.id]||[1,2,3].map(function(j){
+    return{type:"image",src:"images/optimized/"+k.id+"-ref-"+j+".webp"};
+  });
+  media=media.filter(function(item){return item.src!==mainImage});
   var refs=productMediaMarkup(media,k);
   var galleryClass=k.id==="sticker-calendar"?" sticker-calendar-gallery":"";
   document.getElementById("pdetails").innerHTML="<h2>"+k.n+"</h2><div class='desc'>"+productDescription(k)+"</div>"+
