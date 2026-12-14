@@ -28,7 +28,7 @@ h2{font-size:clamp(2rem,5vw,3rem)}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1800px;margin:0 auto;padding:0 clamp(20px,4vw,64px)}
-section{padding:clamp(40px,6vw,64px) 0}
+section{padding:clamp(24px,4vw,48px) 0}
 p{max-width:60ch}
 
 .site-header{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 4px 16px rgba(30,42,120,.06)}
@@ -38,14 +38,14 @@ p{max-width:60ch}
 .logo .hindi{font-family:"Tillana",system-ui,sans-serif;font-weight:500;color:var(--ink)}
 .header-search{flex:1;max-width:440px;position:relative}
 .header-search label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.header-search input{width:100%;min-height:44px;padding:9px 16px 9px 42px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text);font:500 1rem "DM Sans",system-ui,sans-serif}
+.header-search input{width:100%;min-height:44px;padding:9px 16px 9px 42px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text);font:500 1rem "DM Sans",system-ui,sans-serif;-webkit-appearance:none;appearance:none}
 .header-search::before{content:"";position:absolute;left:15px;top:50%;width:13px;height:13px;border:2px solid var(--muted);border-radius:50%;transform:translateY(-65%);pointer-events:none}
 .header-search::after{content:"";position:absolute;left:27px;top:calc(50% + 4px);width:7px;height:2px;background:var(--muted);transform:rotate(45deg);transform-origin:left center;pointer-events:none}
 nav{display:flex;align-items:center;white-space:nowrap}
 nav a{margin-left:20px;text-decoration:none;font-weight:500}
 nav a:hover{color:var(--pink)}
 @media(max-width:760px){.header-inner{display:grid;grid-template-columns:1fr auto;gap:8px 14px;padding-top:8px;padding-bottom:10px}.header-search{grid-column:1/-1;grid-row:2;max-width:none}nav{grid-column:2;grid-row:1}nav a{margin-left:14px}}
-@media(max-width:440px){html{scroll-padding-top:170px}.header-inner{grid-template-columns:1fr;padding-left:16px;padding-right:16px}.logo{grid-column:1;grid-row:1;font-size:1.65rem}nav{grid-column:1;grid-row:2;justify-content:space-between}nav a{margin-left:0;font-size:.88rem}nav .btn{margin-left:0;padding:8px 12px}.header-search{grid-column:1;grid-row:3}}
+@media(max-width:440px){html{scroll-padding-top:120px}.header-inner{grid-template-columns:auto minmax(0,1fr);column-gap:8px;padding-left:16px;padding-right:16px}.logo{grid-column:1;grid-row:1;font-size:clamp(1.25rem,5vw,1.45rem)}nav{grid-column:2;grid-row:1;justify-content:flex-end}nav a{margin-left:9px;font-size:.8rem}nav .btn{margin-left:9px;padding:6px 9px}.header-search{grid-column:1/-1;grid-row:2}}
 
 .btn{display:inline-block;background:var(--pink);color:#fff;font-weight:700;text-decoration:none;padding:13px 24px;border:0;border-radius:999px;cursor:pointer;font-size:1rem;font-family:inherit}
 .btn:hover{filter:brightness(1.08)}
@@ -53,7 +53,7 @@ nav a:hover{color:var(--pink)}
 nav .btn{padding:9px 18px;color:#fff;margin-left:20px}
 
 /* hero: a stamp pad you can actually press */
-.hero{padding:clamp(32px,5vw,56px) 0 clamp(40px,6vw,64px)}
+.hero{padding:clamp(32px,5vw,56px) 0 clamp(24px,4vw,48px)}
 .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
 @media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
 .hero h1{font-size:clamp(2.45rem,7vw,4.6rem);margin-bottom:18px}
@@ -83,9 +83,11 @@ nav .btn{padding:9px 18px;color:#fff;margin-left:20px}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .maker{background:#262C6B;color:#E9ECFF}}
 :root[data-theme="dark"] .maker{background:#262C6B;color:#E9ECFF}
 
-footer{padding:40px 0 56px;color:var(--muted);font-size:.95rem}
+footer{padding:24px 0 32px;color:var(--muted);font-size:.95rem}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .copyright{display:flex;align-items:center;gap:8px}
+.copyright>span{font-family:"Palanquin Dark",system-ui,sans-serif}
+.copyright [lang="hi"]{font-family:"Tillana",system-ui,sans-serif;font-weight:500}
 .footer-logo{display:block;width:34px;height:34px;border-radius:50%;object-fit:cover}
 @media(prefers-reduced-motion:reduce){.mark{animation:none;transform:rotate(var(--r))}html{scroll-behavior:auto}}
 /* tote designer (warm craft table that stays light in dark mode) */
@@ -231,7 +233,7 @@ ul.bl{list-style:none;padding:0;margin:0 0 .6em;color:var(--muted);font-size:.98
         <a class="btn" id="wa2" target="_blank" rel="noopener" href="#">Have a query?</a>
         <a class="btn" href="https://www.instagram.com/kala.pitara/" target="_blank" rel="noopener" aria-label="Follow us on Instagram">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
-          Follow us on Insta
+          Follow kala.pitara
         </a>
       </p>
     </div>
@@ -340,6 +342,11 @@ var productMedia={
     {type:"video",src:"images/Kala Pitara/Ramayan book/20261021_225011-web.mp4"}
   ]
 };
+var mainImageOverrides={
+  "diya-candle":"images/optimized/diya-candle-ref-3.webp",
+  "tote-stamping":"images/optimized/tote-stamping-ref-1.webp",
+  "ramayana-book":"images/optimized/ramayana-book-ref-2.webp"
+};
 var grid=document.getElementById("grid");
 var searchInput=document.getElementById("productSearch"),searchEmpty=document.getElementById("searchEmpty"),activeCategory="all";
 function ph(src,alt,e,b,cls){return "<div class='ph "+cls+"' style='background:"+b+"'><span aria-hidden='true'>"+e+"</span><img src='"+src+"' alt='"+alt+"' loading='lazy' decoding='async'></div>"}
@@ -347,7 +354,7 @@ P.forEach(function(k){
   var a=document.createElement("article");a.className="kit";a.dataset.c=k.c;
   a.dataset.search=(k.n+" "+k.d.join(" ").replace(/<[^>]*>/g," ")).toLowerCase();
   a.innerHTML="<button class='kit-open' type='button' data-product='"+k.id+"' aria-label='View details for "+k.n+"'>"+
-   ph("images/optimized/"+k.id+"-1.webp",k.n,k.e,k.b,"main")+"</button>"+
+   ph(mainImageOverrides[k.id]||"images/optimized/"+k.id+"-1.webp",k.n,k.e,k.b,"main")+"</button>"+
    "<div class='head'><div><h3><button class='kit-open' type='button' data-product='"+k.id+"'>"+k.n+"</button></h3><span class='price'>₹"+k.p+"</span></div><a class='btn order-btn' target='_blank' rel='noopener' href='"+wa("Hi! I’d like to order: "+k.n)+"'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M20.5 11.6a8.6 8.6 0 0 1-12.7 7.5L3 20.5l1.5-4.6a8.6 8.6 0 1 1 16-4.3Z'/><path d='M8.2 7.7c.2-.5.4-.7.8-.7h.5c.2 0 .4.1.5.4l.8 1.8c.1.3.1.5-.1.7l-.6.7c-.2.2-.2.4-.1.6.7 1.2 1.7 2.2 2.9 2.8.2.1.4.1.6-.1l.8-.9c.2-.2.4-.3.7-.2l1.7.8c.3.1.4.3.4.5 0 .7-.4 1.4-.9 1.8-.6.5-1.3.7-2.1.5-1.4-.3-3.1-1.4-4.5-2.8-1.3-1.3-2.5-3.1-2.7-4.4-.2-.7.1-1.5.7-2.1Z'/></svg>Order</a></div>";
   grid.appendChild(a);
 });
