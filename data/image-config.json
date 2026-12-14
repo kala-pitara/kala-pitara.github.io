@@ -5,8 +5,19 @@
   "products": {
     "sticker-calendar": {
       "main": "sticker-calendar-1.jpg",
-      "autoGallery": true,
       "gallery": [
+        {
+          "type": "image",
+          "src": "sticker-calendar-ref-1.jpg"
+        },
+        {
+          "type": "image",
+          "src": "sticker-calendar-ref-2.jpg"
+        },
+        {
+          "type": "image",
+          "src": "sticker-calendar-ref-3.jpg"
+        },
         {
           "type": "image",
           "src": "Kala Pitara/2027 Calendar/20261207_161723.jpg"
@@ -19,8 +30,19 @@
     },
     "baby-calendar": {
       "main": "baby-calendar-1.jpg",
-      "autoGallery": true,
       "gallery": [
+        {
+          "type": "image",
+          "src": "baby-calendar-ref-1.jpg"
+        },
+        {
+          "type": "image",
+          "src": "baby-calendar-ref-2.jpg"
+        },
+        {
+          "type": "image",
+          "src": "baby-calendar-ref-3.jpg"
+        },
         {
           "type": "image",
           "src": "Kala Pitara/Baby Calendar/20260109_001637.jpg"
@@ -61,8 +83,15 @@
     },
     "diya-candle": {
       "main": "diya-candle-ref-3.jpg",
-      "autoGallery": true,
       "gallery": [
+        {
+          "type": "image",
+          "src": "diya-candle-ref-1.jpg"
+        },
+        {
+          "type": "image",
+          "src": "diya-candle-ref-2.jpg"
+        },
         {
           "type": "image",
           "src": "diya-candle-1.jpg"
@@ -71,16 +100,33 @@
     },
     "halloween": {
       "main": "halloween-1.jpg",
-      "autoGallery": true
+      "gallery": [
+        {
+          "type": "image",
+          "src": "halloween-ref-1.jpg"
+        }
+      ]
     },
     "art-journal": {
       "main": "art-journal-1.jpg",
-      "autoGallery": true
+      "gallery": [
+        {
+          "type": "image",
+          "src": "art-journal-ref-1.jpg"
+        },
+        {
+          "type": "image",
+          "src": "art-journal-ref-2.jpg"
+        }
+      ]
     },
     "tote-stamping": {
       "main": "tote-stamping-ref-1.jpg",
-      "autoGallery": true,
       "gallery": [
+        {
+          "type": "image",
+          "src": "tote-stamping-ref-2.jpg"
+        },
         {
           "type": "image",
           "src": "tote-stamping-1.jpg"
@@ -89,8 +135,11 @@
     },
     "kaleidoscope": {
       "main": "kaleidoscope-1.jpg",
-      "autoGallery": true,
       "gallery": [
+        {
+          "type": "image",
+          "src": "kaleidoscope-ref-1.jpg"
+        },
         {
           "type": "video",
           "src": "Kala Pitara/Kaleidoscope Kit/20261024_121429-web.mp4",
@@ -100,8 +149,11 @@
     },
     "ramayana-book": {
       "main": "ramayana-book-ref-2.jpg",
-      "autoGallery": true,
       "gallery": [
+        {
+          "type": "image",
+          "src": "ramayana-book-ref-1.jpg"
+        },
         {
           "type": "video",
           "src": "Kala Pitara/Ramayan book/20261021_225011-web.mp4"

@@ -1,9 +1,8 @@
 import argparse
 import hashlib
 import json
-import re
-from pathlib import Path
 import subprocess
+from pathlib import Path
 
 from PIL import Image, ImageOps
 
@@ -180,23 +179,6 @@ def build_manifest(root=ROOT, force=False, force_videos=False, ffmpeg="ffmpeg"):
         main_source = product_config["main"]
         main_source = image_source_path(main_source, source_map, product_id + " main image")
         gallery = []
-
-        if product_config.get("autoGallery", False):
-            reference_pattern = re.compile(
-                re.escape(product_id) + r"-ref-(\d+)$",
-                re.IGNORECASE,
-            )
-            references = []
-            for source_name in source_map:
-                source = Path(source_name)
-                match = reference_pattern.fullmatch(source.stem)
-                if match:
-                    references.append((int(match.group(1)), source_name))
-            references.sort(key=lambda item: (item[0], item[1].lower()))
-            gallery.extend(
-                {"type": "image", "src": optimized_map[source_name]}
-                for _, source_name in references
-            )
 
         for item in product_config.get("gallery", []):
             media_type = item.get("type")

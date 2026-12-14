@@ -11,7 +11,7 @@ from scripts.optimize_images import build_manifest, compress_videos, file_hash
 
 
 class OptimizeImagesTests(unittest.TestCase):
-    def test_builds_webp_and_discovers_numbered_product_gallery(self):
+    def test_builds_webp_and_uses_only_explicit_product_gallery(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)
             images_dir = root / "images"
@@ -36,8 +36,10 @@ class OptimizeImagesTests(unittest.TestCase):
                 "products": {
                     "sample": {
                         "main": "sample-main.jpg",
-                        "autoGallery": True,
-                        "gallery": [],
+                        "gallery": [
+                            {"type": "image", "src": "sample/sample-ref-2.jpg"},
+                            {"type": "image", "src": "sample-ref-1.jpg"},
+                        ],
                     }
                 },
             }
@@ -54,9 +56,8 @@ class OptimizeImagesTests(unittest.TestCase):
             self.assertEqual(
                 [item["src"] for item in manifest["products"]["sample"]["gallery"]],
                 [
-                    "images/optimized/sample-ref-1.webp",
                     "images/optimized/sample/sample-ref-2.webp",
-                    "images/optimized/sample-ref-10.webp",
+                    "images/optimized/sample-ref-1.webp",
                 ],
             )
             self.assertEqual(manifest["site"]["logo"], "images/optimized/logo.webp")

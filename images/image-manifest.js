@@ -94,10 +94,6 @@ window.IMAGE_CONFIG = {
         },
         {
           "type": "image",
-          "src": "images/optimized/diya-candle-ref-3.webp"
-        },
-        {
-          "type": "image",
           "src": "images/optimized/diya-candle-1.webp"
         }
       ]
@@ -129,10 +125,6 @@ window.IMAGE_CONFIG = {
       "gallery": [
         {
           "type": "image",
-          "src": "images/optimized/tote-stamping-ref-1.webp"
-        },
-        {
-          "type": "image",
           "src": "images/optimized/tote-stamping-ref-2.webp"
         },
         {
@@ -161,10 +153,6 @@ window.IMAGE_CONFIG = {
         {
           "type": "image",
           "src": "images/optimized/ramayana-book-ref-1.webp"
-        },
-        {
-          "type": "image",
-          "src": "images/optimized/ramayana-book-ref-2.webp"
         },
         {
           "type": "video",
