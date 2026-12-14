@@ -151,16 +151,16 @@ window.IMAGE_CONFIG = {
       "main": "images/optimized/ramayana-book-ref-2.webp",
       "gallery": [
         {
-          "type": "image",
-          "src": "images/optimized/ramayana-book-ref-1.webp"
-        },
-        {
           "type": "video",
           "src": "images/Kala Pitara/Ramayan book/20261021_225011-web.mp4"
         },
         {
           "type": "image",
           "src": "images/optimized/ramayana-book-1.webp"
+        },
+        {
+          "type": "image",
+          "src": "images/optimized/ramayana-book-ref-1.webp"
         }
       ]
     }
