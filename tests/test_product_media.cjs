@@ -13,6 +13,22 @@ const closeProductCode = html.slice(
   html.indexOf("function closeProduct("),
   html.indexOf('grid.addEventListener("click"')
 );
+const markupCode = html.slice(
+  html.indexOf("function productMediaMarkup("),
+  html.indexOf('var pmodal=document.getElementById("pmodal")')
+);
+
+test("inline videos use the custom toggle instead of native controls", () => {
+  const context = vm.createContext({});
+  vm.runInContext(markupCode, context);
+  const markup = context.productMediaMarkup(
+    [{ type: "video", src: "example.mp4" }],
+    { n: "Product", b: "#fff" }
+  );
+  const videoTag = markup.match(/<video\b[^>]*>/)[0];
+  assert.doesNotMatch(videoTag, /\bcontrols\b/);
+  assert.match(markup, /<button class='video-toggle'/);
+});
 
 function video() {
   return {
@@ -65,6 +81,7 @@ test("opening expanded media pauses every background video", () => {
   context.openMedia(background[0]);
   assert.ok(background.every(item => item.paused));
   assert.equal(content.children.length, 1);
+  assert.equal(content.children[0].controls, true);
   content.children[0].paused = false;
   assert.equal(background[0].paused, true);
 });

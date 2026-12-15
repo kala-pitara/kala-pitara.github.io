@@ -325,7 +325,7 @@ function productMediaMarkup(media,k){
   return media.map(function(item,i){
     var src=encodeURI(item.src),alt=item.alt||k.n+" "+(item.type==="video"?"video":"reference photo "+(i+1));
     if(item.type==="video"){
-      return "<div class='ph media-video' style='background:"+k.b+"'><video class='"+(item.muted?"no-audio":"")+"' controls playsinline preload='metadata'"+(item.muted?" muted":"")+" aria-label='"+alt+"'><source src='"+src+"' type='video/mp4'>Your browser does not support video playback.</video>"+
+      return "<div class='ph media-video' style='background:"+k.b+"'><video class='"+(item.muted?"no-audio":"")+"' playsinline preload='metadata'"+(item.muted?" muted":"")+" aria-label='"+alt+"'><source src='"+src+"' type='video/mp4'>Your browser does not support video playback.</video>"+
         "<button class='video-toggle' type='button' aria-label='Play "+alt+"' aria-pressed='false'><span class='video-toggle-icon' aria-hidden='true'>▶</span></button>"+
         "<span class='video-status' role='status' aria-live='polite'></span></div>";
     }
@@ -414,7 +414,7 @@ function openProduct(k,t){
       if(video.paused||video.ended){
         var playback=video.play();
         if(playback&&typeof playback.catch==="function")playback.catch(function(){
-          syncToggle();status.textContent="Playback could not start. Try the video controls.";
+          syncToggle();status.textContent="Playback could not start. Tap the video to open the expanded player and try its controls.";
         });
       }else video.pause();
     });
