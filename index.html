@@ -147,6 +147,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
 .kit-open[data-product="ramayana-book"] .ph img{object-position:center 28%}
 .ph.main{aspect-ratio:4/3}
+.kit{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.kit:hover,.kit:focus-within{transform:translateY(-4px);box-shadow:0 12px 28px rgba(30,42,120,.16);border-color:var(--ink)}
+.ph img{cursor:pointer;transition:transform .4s ease}
+.kit:hover .ph img{transform:scale(1.06)}
+.actions{display:flex;flex-direction:column;gap:8px;align-items:stretch;flex:none}
+.head .actions .btn{width:100%}
+.head .details-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;width:100%;white-space:nowrap;padding:9px 16px;font-size:.92rem;font-weight:700;color:var(--ink);background:transparent;box-shadow:inset 0 0 0 2px var(--ink);border-radius:999px;transition:background .2s ease,color .2s ease}
+.details-btn:hover{color:var(--paper);background:var(--ink)}
+@media(prefers-reduced-motion:reduce){.kit,.ph img,.details-btn{transition:none}.kit:hover,.kit:focus-within{transform:none}.kit:hover .ph img{transform:none}}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:14px 0 8px}
 .head h3{font-size:1.4rem;margin-bottom:4px}
 .price{font-weight:700;font-size:1.2rem;color:var(--ink)}
@@ -328,7 +337,7 @@ P.forEach(function(k){
   a.dataset.search=(k.n+" "+k.d.join(" ").replace(/<[^>]*>/g," ")).toLowerCase();
   a.innerHTML="<button class='kit-open' type='button' data-product='"+k.id+"' aria-label='View details for "+k.n+"'>"+
    ph(mainImageFor(k),k.n,k.e,k.b,"main")+"</button>"+
-   "<div class='head'><div><h3><button class='kit-open' type='button' data-product='"+k.id+"'>"+k.n+"</button></h3><span class='price'>₹"+k.p+"</span></div><a class='btn order-btn' target='_blank' rel='noopener' href='"+wa("Hi! I’d like to order: "+k.n)+"'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M20.5 11.6a8.6 8.6 0 0 1-12.7 7.5L3 20.5l1.5-4.6a8.6 8.6 0 1 1 16-4.3Z'/><path d='M8.2 7.7c.2-.5.4-.7.8-.7h.5c.2 0 .4.1.5.4l.8 1.8c.1.3.1.5-.1.7l-.6.7c-.2.2-.2.4-.1.6.7 1.2 1.7 2.2 2.9 2.8.2.1.4.1.6-.1l.8-.9c.2-.2.4-.3.7-.2l1.7.8c.3.1.4.3.4.5 0 .7-.4 1.4-.9 1.8-.6.5-1.3.7-2.1.5-1.4-.3-3.1-1.4-4.5-2.8-1.3-1.3-2.5-3.1-2.7-4.4-.2-.7.1-1.5.7-2.1Z'/></svg>Order</a></div>";
+   "<div class='head'><div><h3><button class='kit-open' type='button' data-product='"+k.id+"'>"+k.n+"</button></h3><span class='price'>₹"+k.p+"</span></div><div class='actions'><button class='kit-open details-btn' type='button' data-product='"+k.id+"' aria-label='View details for "+k.n+"'>View details ›</button><a class='btn order-btn' target='_blank' rel='noopener' href='"+wa("Hi! I’d like to order: "+k.n)+"'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M20.5 11.6a8.6 8.6 0 0 1-12.7 7.5L3 20.5l1.5-4.6a8.6 8.6 0 1 1 16-4.3Z'/><path d='M8.2 7.7c.2-.5.4-.7.8-.7h.5c.2 0 .4.1.5.4l.8 1.8c.1.3.1.5-.1.7l-.6.7c-.2.2-.2.4-.1.6.7 1.2 1.7 2.2 2.9 2.8.2.1.4.1.6-.1l.8-.9c.2-.2.4-.3.7-.2l1.7.8c.3.1.4.3.4.5 0 .7-.4 1.4-.9 1.8-.6.5-1.3.7-2.1.5-1.4-.3-3.1-1.4-4.5-2.8-1.3-1.3-2.5-3.1-2.7-4.4-.2-.7.1-1.5.7-2.1Z'/></svg>Order</a></div></div>";
   grid.appendChild(a);
 });
 grid.querySelectorAll("img").forEach(function(im){im.addEventListener("error",function(){im.remove()});if(im.complete&&!im.naturalWidth)im.remove()});
