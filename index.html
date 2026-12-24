@@ -60,6 +60,13 @@ nav a{margin-left:20px;text-decoration:none;font-weight:500}
 nav a:hover{color:var(--pink)}
 @media(max-width:760px){.header-inner{display:grid;grid-template-columns:1fr auto;gap:8px 14px;padding-top:8px;padding-bottom:10px}.header-search{grid-column:1/-1;grid-row:2;max-width:none}nav{grid-column:2;grid-row:1}nav a{margin-left:14px}}
 @media(max-width:440px){html{scroll-padding-top:120px}.header-inner{grid-template-columns:auto minmax(0,1fr);column-gap:8px;padding-left:16px;padding-right:16px}.logo{grid-column:1;grid-row:1;font-size:clamp(1.25rem,5vw,1.45rem)}nav{grid-column:2;grid-row:1;justify-content:flex-end}nav a{margin-left:9px;font-size:.8rem}nav .btn{margin-left:9px;padding:6px 9px}.header-search{grid-column:1/-1;grid-row:2}}
+.announcement{background:var(--sun);color:#1B1F45;border-bottom:1px solid rgba(30,42,120,.14)}
+.announcement-inner{max-width:1800px;margin:0 auto;min-height:42px;padding:8px clamp(20px,4vw,64px);display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;font-size:.95rem}
+.announcement-inner{color:inherit;text-decoration:none}
+.announcement-inner strong{font-weight:700}
+.announcement-inner span{white-space:nowrap}
+.announcement-inner:hover{color:var(--pink)}
+@media(max-width:520px){.announcement-inner{align-items:flex-start;flex-direction:column;gap:2px;padding-top:7px;padding-bottom:7px;font-size:.88rem}.announcement a{margin:0 auto}}
 
 .btn{display:inline-block;background:var(--pink);color:#fff;font-weight:700;text-decoration:none;padding:13px 24px;border:0;border-radius:999px;cursor:pointer;font-size:1rem;font-family:inherit}
 .btn:hover{filter:brightness(1.08)}
@@ -216,6 +223,12 @@ video.no-audio::-webkit-media-controls-volume-slider{display:none!important}
     </form>
     <nav aria-label="Main navigation"><a href="#how">How it works</a><a class="btn" href="#products">Shop</a></nav>
   </div>
+  <div class="announcement" role="region" aria-label="2027 Sticker Calendar announcement">
+    <a class="announcement-inner" href="#products" data-announcement-product>
+      <strong>2027 Sticker Calendar is live.</strong>
+      <span>Limited stock only - check out now.</span>
+    </a>
+  </div>
 </header>
 <main id="top">
 <section class="hero"><div class="wrap hero-grid">
@@ -341,6 +354,14 @@ P.forEach(function(k){
   grid.appendChild(a);
 });
 grid.querySelectorAll("img").forEach(function(im){im.addEventListener("error",function(){im.remove()});if(im.complete&&!im.naturalWidth)im.remove()});
+var announcementProduct=document.querySelector("[data-announcement-product]");
+if(announcementProduct){
+  announcementProduct.addEventListener("click",function(e){
+    e.preventDefault();
+    var calendar=P.filter(function(item){return item.id==="sticker-calendar"})[0];
+    if(calendar)openProduct(calendar,announcementProduct);
+  });
+}
 function productDescription(k){
   return k.d.map(function(x){return /^<(ul|p)/.test(x)?x:"<p>"+x+"</p>"}).join("");
 }
